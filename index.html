@@ -192,6 +192,25 @@ section{padding:44px 0}
 footer{padding:30px 0 40px;color:var(--muted);font-size:.92rem;text-align:center}
 footer strong{color:var(--ink)}
 footer strong span{color:var(--accent)}
+
+/* model preview (previa) */
+.model-actions{display:grid;gap:10px}
+.model-view{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;
+ border-radius:14px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.model-view:hover{transform:translateY(-2px)}
+.preview-overlay{position:fixed;inset:0;z-index:50;background:rgba(5,8,12,.72);display:none;overflow:auto;padding:18px 14px}
+.preview-overlay.open{display:block}
+.preview-page{max-width:520px;margin:0 auto;background:#fff;color:#10151c;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+.preview-hero{position:relative}
+.preview-hero img{width:100%;height:280px;object-fit:cover;display:block}
+.preview-hero .pv-tag{position:absolute;left:18px;bottom:18px;background:var(--mc);color:#fff;font-weight:800;padding:7px 14px;border-radius:999px}
+.preview-body{padding:26px 24px 30px}
+.preview-body h3{font-size:1.9rem;letter-spacing:-.03em;margin:0 0 8px}
+.preview-body p{color:#5b6673;margin:0 0 18px}
+.preview-body ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;font-weight:700}
+.preview-body li::before{content:"✓ ";color:var(--mc);font-weight:900}
+.preview-close{display:block;width:100%;min-height:48px;border:0;border-radius:14px;background:#10151c;color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:12px}
+.preview-note{font-size:.85rem;text-align:center;margin-top:14px!important}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4683335a-94ef-4906-9d44-12e4b285706a"></script>
 </head>
@@ -222,7 +241,7 @@ footer strong span{color:var(--accent)}
       </div>
       <div class="stats">
         <div class="stat"><b>2019</b><span>Graduação em Gestão de TI</span></div>
-        <div class="stat"><b>6 modelos</b><span>Prontos para mostrar</span></div>
+        <div class="stat"><b>2 modelos</b><span>Prontos para mostrar</span></div>
         <div class="stat"><b><em>1 sistema</em></b><span>Publicado e no ar</span></div>
       </div>
     </div>
@@ -278,7 +297,7 @@ footer strong span{color:var(--accent)}
           <h3>Agendamento online — Corte Marcado</h3>
         </div>
         <div class="row-body">
-          <p>Sistema que criei para barbearias receberem agendamentos pela internet: o cliente abre o link da barbearia, escolhe o barbeiro e o serviço pela foto, confere o resumo e marca o horário pelo celular. Cada barbeiro tem o próprio login e vê só a agenda dele.</p>
+          <p>Sistema que criei para barbearias receberem agendamentos pela internet: o cliente abre o link da barbearia, escolhe o barbeiro e o serviço pela foto, confere o resumo e marca o horário pelo celular. Cada barbeiro tem o próprio login, vê só a agenda dele e pode cobrar sinal no Pix, recebendo direto na conta dele.</p>
           <p><a class="model-link" href="https://corte-marcado-seven.vercel.app" target="_blank" rel="noopener">Conhecer o Corte Marcado ↗</a></p>
         </div>
       </div>
@@ -290,7 +309,7 @@ footer strong span{color:var(--accent)}
   <div class="wrap">
     <div class="sec-head">
       <h2>Modelos de landing page</h2>
-      <p>Seis modelos demonstrativos que preparei para mostrar como ficaria a página de cada tipo de negócio. Escolha o seu segmento e peça um igual, com a sua marca, serviços e preços.</p>
+      <p>Dois modelos demonstrativos para você ver como ficaria a página do seu negócio. Toque em <strong>Ver o modelo</strong> para abrir a prévia de cada ramo e peça um igual, com a sua marca e os seus serviços.</p>
     </div>
     <div class="models">
       <article class="model" style="--mc:#f25c05">
@@ -298,7 +317,7 @@ footer strong span{color:var(--accent)}
         <div class="model-body">
           <h3>Barbearia</h3>
           <p>Cortes, barba e combos com preços, horário de funcionamento e botão para agendar pelo WhatsApp.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20barbearia%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
+          <div class="model-actions"><button class="model-view" type="button" data-preview="barbearia">Ver o modelo</button><a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20barbearia%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a></div>
         </div>
       </article>
       <article class="model" style="--mc:#d6336c">
@@ -306,39 +325,7 @@ footer strong span{color:var(--accent)}
         <div class="model-body">
           <h3>Design de unhas</h3>
           <p>Alongamento, esmaltação e nail art com fotos do seu trabalho, tabela de preços e agendamento fácil.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20design%20de%20unhas%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
-        </div>
-      </article>
-      <article class="model" style="--mc:#7048e8">
-        <div class="model-photo"><img src="assets/cilios.jpg" alt="Foto de design de cílios: aplicação de extensão de cílios" loading="lazy"><span class="ramo">Design de cílios</span></div>
-        <div class="model-body">
-          <h3>Design de cílios</h3>
-          <p>Extensão fio a fio, volume e manutenção com preços, cuidados e botão direto para marcar horário.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20design%20de%20c%C3%ADlios%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
-        </div>
-      </article>
-      <article class="model" style="--mc:#212529">
-        <div class="model-photo"><img src="assets/tatuador.webp" alt="Foto de tatuador trabalhando em uma tatuagem" loading="lazy"><span class="ramo">Tatuador</span></div>
-        <div class="model-body">
-          <h3>Tatuador</h3>
-          <p>Portfólio dos seus trabalhos, estilos que você faz e botão para o cliente pedir orçamento da tattoo.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20tatuador%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
-        </div>
-      </article>
-      <article class="model" style="--mc:#1c4e80">
-        <div class="model-photo"><img src="assets/advogado.jpg" alt="Foto de advogado em escritório" loading="lazy"><span class="ramo">Advogado</span></div>
-        <div class="model-body">
-          <h3>Advogado</h3>
-          <p>Áreas de atuação, apresentação do escritório e canal direto para o cliente entrar em contato.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20advogado%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
-        </div>
-      </article>
-      <article class="model" style="--mc:#0ca678">
-        <div class="model-photo"><img src="assets/dentista.jpg" alt="Foto de dentista atendendo paciente em consultório" loading="lazy"><span class="ramo">Dentistas</span></div>
-        <div class="model-body">
-          <h3>Dentistas</h3>
-          <p>Tratamentos, convênios atendidos, endereço da clínica e agendamento de avaliação pelo WhatsApp.</p>
-          <a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20dentistas%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a>
+          <div class="model-actions"><button class="model-view" type="button" data-preview="unhas">Ver o modelo</button><a class="model-cta" href="https://wa.me/5596981279437?text=Ol%C3%A1%2C%20Alan!%20Vi%20o%20modelo%20de%20design%20de%20unhas%20no%20seu%20portf%C3%B3lio%20e%20quero%20uma%20p%C3%A1gina%20assim." target="_blank" rel="noopener" data-umami-event="WhatsApp">Quero esse modelo no WhatsApp →</a></div>
         </div>
       </article>
     </div>
@@ -361,7 +348,9 @@ footer strong span{color:var(--accent)}
           <li>Foto do barbeiro e do serviço, com resumo antes de confirmar</li>
           <li>Login de cada barbeiro: cada um vê só a agenda dele (Equipe e Premium)</li>
           <li>Histórico de clientes: última visita e total gasto (Equipe e Premium)</li>
-          <li>Faturamento do dia e do mês contando só atendimento concluído, com relatório</li>
+          <li>Sinal no Pix: o cliente paga antes para confirmar, direto para o barbeiro escolhido</li>
+          <li>Faturamento só de atendimento concluído, com relatório de quanto cada barbeiro fez</li>
+          <li>Renovação da assinatura no Pix automático, sem cartão</li>
           <li>Agenda atualizando sozinha e app instalável no celular da barbearia</li>
         </ul>
         <div class="tech"><span>7 dias grátis</span><span>Feito para barbearias</span></div>
@@ -442,7 +431,7 @@ footer strong span{color:var(--accent)}
       <li>
         <span class="when">2026</span>
         <h3>Corte Marcado e altechgroup</h3>
-        <p>Publiquei o sistema de agendamento Corte Marcado, criei a altechgroup e preparei 6 modelos de landing page para atender os primeiros clientes.</p>
+        <p>Publiquei o sistema de agendamento Corte Marcado, criei a altechgroup e preparei modelos de landing page para atender os primeiros clientes.</p>
       </li>
     </ol>
   </div>
@@ -487,6 +476,31 @@ footer strong span{color:var(--accent)}
     }else{btn.textContent=email;}
   });
 })();
+</script>
+
+<div class="preview-overlay" id="previewOverlay" role="dialog" aria-modal="true" aria-label="Prévia do modelo">
+  <div class="preview-page" id="previewPage"></div>
+</div>
+<script>
+const MODELOS={
+ barbearia:{cor:"#f25c05",foto:"assets/barbearia.webp",tag:"Barbearia",titulo:"Sua barbearia, agenda cheia",texto:"Página da sua barbearia com serviços, fotos e botão direto para agendar.",itens:["Cortes, barba e combos","Horário de funcionamento","Botão para agendar no WhatsApp"]},
+ unhas:{cor:"#d6336c",foto:"assets/unhas.jpg",tag:"Design de unhas",titulo:"Unhas que chamam atenção",texto:"Mostre seu trabalho e receba pedidos de horário direto no seu WhatsApp.",itens:["Alongamento e esmaltação","Fotos do seu trabalho","Agendamento fácil pelo celular"]}
+};
+const overlay=document.getElementById("previewOverlay"),page=document.getElementById("previewPage");
+document.querySelectorAll("[data-preview]").forEach(b=>b.addEventListener("click",()=>{
+ const m=MODELOS[b.dataset.preview];
+ page.style.setProperty("--mc",m.cor);
+ page.innerHTML=`<div class="preview-hero"><img src="${m.foto}" alt=""><span class="pv-tag">${m.tag}</span></div>
+ <div class="preview-body"><h3>${m.titulo}</h3><p>${m.texto}</p><ul>${m.itens.map(i=>`<li>${i}</li>`).join("")}</ul>
+ <a class="model-cta" style="background:${m.cor}" href="https://wa.me/5596981279437" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+ <button class="preview-close" type="button" id="previewClose">Fechar prévia</button>
+ <p class="preview-note">Modelo demonstrativo da altechgroup — a sua página leva a sua marca e os seus serviços.</p></div>`;
+ overlay.classList.add("open");document.body.style.overflow="hidden";
+ document.getElementById("previewClose").onclick=fechar;
+}));
+function fechar(){overlay.classList.remove("open");document.body.style.overflow=""}
+overlay.addEventListener("click",e=>{if(e.target===overlay)fechar()});
+addEventListener("keydown",e=>{if(e.key==="Escape")fechar()});
 </script>
 </body>
 </html>
